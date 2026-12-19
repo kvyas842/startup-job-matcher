@@ -22,9 +22,13 @@ def _database_url():
     if not url:
         # No DATABASE_URL set: use a simple file-based SQLite database.
         return "sqlite:///" + os.path.join(BASE_DIR, "jobs.db")
-    # Some providers give "postgres://", but SQLAlchemy needs "postgresql://".
-    if url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql://", 1)
+    # Name the driver explicitly ("+psycopg2"). A plain "postgresql://" lets
+    # SQLAlchemy pick its default driver, which in SQLAlchemy 2.1+ is psycopg
+    # version 3, not the psycopg2-binary package we install.
+    # Some providers also give "postgres://", which SQLAlchemy doesn't accept.
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 
