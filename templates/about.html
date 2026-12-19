@@ -1,0 +1,32 @@
+{# about.html - explains what the app does and how scoring works. #}
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h3 mb-3">About Startup Job Matcher</h1>
+      <p>Startup Job Matcher is a student project that helps freshers find startup roles that fit their skills and
+         write a first email to the company's HR contact.</p>
+
+      <h2 class="h5 mt-4">How matching works</h2>
+      <ol>
+        <li><strong>Read the resume.</strong> pdfplumber pulls the text out of your PDF, which is then deleted straight away.</li>
+        <li><strong>Find skills.</strong> We look for about 80 known skills and their aliases (for example "js" means JavaScript).</li>
+        <li><strong>Score each job.</strong>
+          <ul>
+            <li><em>Overlap</em>: the share of the job's required skills that you have.</li>
+            <li><em>Cosine similarity</em>: compares TF-IDF vectors, so rare skills count for more than common ones.</li>
+            <li><strong>Match % = 0.6 × overlap + 0.4 × cosine</strong></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2 class="h5 mt-4">Privacy</h2>
+      <p class="mb-0">Your name, email and skills are kept only in your browser session. We never store your resume and
+         never send emails for you. All companies and contacts on this site are fictional.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

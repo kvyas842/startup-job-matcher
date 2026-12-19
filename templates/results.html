@@ -1,0 +1,63 @@
+{# results.html - editable skill badges + sortable list of matching jobs. #}
+{% extends "base.html" %}
+{% block title %}Your matches{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+      <h1 class="h3 mb-1">Hi {{ session.name }}, here are your matches</h1>
+      <p class="text-muted mb-0 small">
+        Location: <strong>{{ session.location }}</strong> ·
+        Job type: <strong>{{ session.job_type }}</strong> ·
+        <a href="{{ url_for('index') }}">change</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Skills panel: remove with ×, add with the input. Each change re-runs matching. -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h6 mb-0"><i class="bi bi-stars text-primary me-1"></i>Skills from your resume</h2>
+        <span class="text-muted small">Wrong or missing? Edit them and the matches update.</span>
+      </div>
+      <div id="skillList" class="mb-3" aria-live="polite"></div>
+      <form id="addSkillForm" class="input-group" style="max-width: 420px;">
+        <input type="text" class="form-control" id="newSkill" list="skillOptions"
+               placeholder="Add a skill, e.g. Docker" maxlength="40" aria-label="New skill">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-plus-lg"></i> Add</button>
+      </form>
+      <!-- <datalist> gives the input free autocomplete suggestions -->
+      <datalist id="skillOptions">
+        {% for s in all_skills %}<option value="{{ s }}">{% endfor %}
+      </datalist>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h5 mb-0">
+      Top matches <span class="badge text-bg-primary" id="matchCount">{{ matches|length }}</span>
+      <span class="spinner-border spinner-border-sm text-primary ms-2 d-none" id="rematchSpinner" aria-hidden="true"></span>
+    </h2>
+    <div class="d-flex align-items-center gap-2">
+      <label for="sortSelect" class="small text-muted text-nowrap">Sort by</label>
+      <select id="sortSelect" class="form-select form-select-sm">
+        <option value="score">Best match</option>
+        <option value="date">Newest</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-4" id="jobCards">
+    {% include "_job_cards.html" %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Hand the initial skills to main.js. |tojson makes this safe JavaScript.
+  initResultsPage({{ skills|tojson }}, "{{ url_for('rematch') }}");
+</script>
+{% endblock %}

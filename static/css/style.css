@@ -1,0 +1,101 @@
+/*
+ * style.css - small custom touches on top of Bootstrap.
+ * Bootstrap does the heavy lifting (grid, buttons, badges); we only set the
+ * colour theme, rounded cards with soft shadows, and a few custom pieces.
+ */
+
+/* ---- Theme: override Bootstrap's CSS variables ------------------------- */
+:root {
+  --bs-primary: #2563eb;          /* primary blue */
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-body-bg: #f5f7fb;          /* light background */
+  --bs-border-radius: 0.6rem;
+  --bs-link-color: #2563eb;
+  --bs-link-color-rgb: 37, 99, 235;
+}
+
+.btn-primary {
+  --bs-btn-bg: #2563eb;
+  --bs-btn-border-color: #2563eb;
+  --bs-btn-hover-bg: #1d4ed8;
+  --bs-btn-hover-border-color: #1d4ed8;
+  --bs-btn-active-bg: #1e40af;
+  --bs-btn-disabled-bg: #2563eb;
+  --bs-btn-disabled-border-color: #2563eb;
+}
+.btn-outline-primary {
+  --bs-btn-color: #2563eb;
+  --bs-btn-border-color: #2563eb;
+  --bs-btn-hover-bg: #2563eb;
+  --bs-btn-hover-border-color: #2563eb;
+  --bs-btn-active-bg: #1d4ed8;
+}
+.bg-primary { background-color: #2563eb !important; }
+
+/* ---- Cards: rounded corners, soft shadow, gentle hover lift ------------ */
+.card { border-radius: 1rem; }
+.shadow-sm { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important; }
+.job-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10) !important;
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+  padding-bottom: 5rem; /* room for the upload card to overlap */
+}
+.upload-card {
+  margin-top: -4rem;  /* pulls the card up over the hero */
+  position: relative;
+}
+
+/* ---- File drop zone ---------------------------------------------------- */
+.drop-zone {
+  display: block;
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: border-color 0.15s, background 0.15s;
+  word-break: break-all;
+}
+.drop-zone:hover,
+.drop-zone.dragging { border-color: #2563eb; background: #eff6ff; }
+.drop-zone.has-file { border-color: #198754; background: #f0fdf4; }
+.drop-zone.has-error { border-color: #dc3545; background: #fef2f2; }
+
+/* ---- Skill badges with a remove button ---------------------------------- */
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.45em 0.7em;
+  border-radius: 2rem;
+}
+.skill-badge .btn-close { width: 0.5em; height: 0.5em; padding: 0.2em; }
+
+/* ---- Loading overlay --------------------------------------------------- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.loading-overlay.d-none { display: none !important; }
+
+/* ---- Email body textarea: readable monospace-free text ----------------- */
+#emailBody { line-height: 1.55; }
+
+/* ---- Small screens: tighter hero ---------------------------------------- */
+@media (max-width: 576px) {
+  .hero .display-5 { font-size: 1.8rem; }
+  .upload-card { margin-top: -3rem; }
+}

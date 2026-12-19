@@ -1,0 +1,49 @@
+{# email_preview.html - editable subject/body + copy and mailto buttons.
+   The app never sends email; the user's own email app does. #}
+{% extends "base.html" %}
+{% block title %}Email to {{ job.company.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <a href="{{ url_for('job_detail', job_id=job.id) }}" class="small"><i class="bi bi-arrow-left"></i> Back to job</a>
+      <h1 class="h3 mt-2 mb-1">Your application email</h1>
+      <p class="text-muted">For <strong>{{ job.title }}</strong> at <strong>{{ job.company.name }}</strong>. Edit anything you like before sending.</p>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label for="emailTo" class="form-label fw-semibold">To</label>
+            <input type="email" class="form-control" id="emailTo" value="{{ job.company.hr_email }}" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="emailSubject" class="form-label fw-semibold">Subject</label>
+            <input type="text" class="form-control" id="emailSubject" value="{{ email.subject }}">
+          </div>
+          <div class="mb-3">
+            <label for="emailBody" class="form-label fw-semibold">Message</label>
+            <textarea class="form-control" id="emailBody" rows="16">{{ email.body }}</textarea>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-primary" id="copyBtn">
+              <i class="bi bi-clipboard me-1"></i>Copy to clipboard
+            </button>
+            <a href="#" class="btn btn-primary" id="mailtoBtn">
+              <i class="bi bi-send me-1"></i>Open in email app
+            </a>
+          </div>
+          <p class="small text-muted mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>Remember to attach your resume. This app never sends emails for you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>initEmailPage();</script>
+{% endblock %}

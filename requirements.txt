@@ -1,0 +1,16 @@
+# Web framework + templates
+Flask==3.0.3
+# ORM layer that talks to PostgreSQL (or SQLite locally)
+Flask-SQLAlchemy==3.1.1
+# PostgreSQL driver (needed for Neon in production)
+psycopg2-binary==2.9.10
+# Reads text out of PDF files
+pdfplumber==0.11.4
+# TF-IDF + cosine similarity
+scikit-learn==1.5.2
+# Loads variables from a local .env file
+python-dotenv==1.0.1
+# Production web server used on Render
+gunicorn==23.0.0
+# Testing
+pytest==8.3.3
